@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binary Vision Pro</title>
+
+<style>
+body{
+    background:#111827;
+    color:white;
+    font-family:Arial;
+    padding:20px;
+}
+
+.card{
+    background:#1f2937;
+    border-radius:12px;
+    padding:20px;
+    max-width:500px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+.signal{
+    font-size:32px;
+    font-weight:bold;
+    text-align:center;
+    margin:20px 0;
+}
+
+.buy{color:#22c55e;}
+.sell{color:#ef4444;}
+.wait{color:#facc15;}
+
+.item{
+    margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Binary Vision Pro</h1>
+
+<div class="item">Ativo: <span id="asset">EUR/USD</span></div>
+<div class="item">Hora: <span id="time"></span></div>
+
+<div class="signal" id="signal">
+AGUARDAR
+</div>
+
+<div class="item">Confiança: <span id="confidence">0</span>%</div>
+<div class="item">RSI: <span id="rsi"></span></div>
+<div class="item">EMA 9: <span id="ema9"></span></div>
+<div class="item">EMA 21: <span id="ema21"></span></div>
+<div class="item">Volume: <span id="volume"></span></div>
+
+</div>
+
+<script>
+
+function analyze(){
+
+    const data = {
+        rsi: 62,
+        ema9: 1.1025,
+        ema21: 1.1018,
+        volume: "ALTO"
+    };
+
+    document.getElementById("rsi").innerText=data.rsi;
+    document.getElementById("ema9").innerText=data.ema9;
+    document.getElementById("ema21").innerText=data.ema21;
+    document.getElementById("volume").innerText=data.volume;
+
+    let score = 0;
+
+    if(data.ema9 > data.ema21) score += 40;
+    if(data.rsi > 50) score += 30;
+    if(data.volume === "ALTO") score += 20;
+
+    let signal = "AGUARDAR";
+    let confidence = score;
+
+    if(score >= 80){
+        signal = "COMPRA";
+    }else if(score <= 30){
+        signal = "VENDA";
+    }
+
+    const box = document.getElementById("signal");
+
+    box.innerText = signal;
+    box.className = "signal";
+
+    if(signal==="COMPRA")
+        box.classList.add("buy");
+
+    else if(signal==="VENDA")
+        box.classList.add("sell");
+
+    else
+        box.classList.add("wait");
+
+    document.getElementById("confidence").innerText=confidence;
+}
+
+function updateClock(){
+    document.getElementById("time").innerText=
+        new Date().toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+analyze();
+
+</script>
+
+</body>
+</html>
